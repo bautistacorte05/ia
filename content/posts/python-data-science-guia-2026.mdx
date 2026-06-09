@@ -1,0 +1,114 @@
+---
+title: "Python para Data Science en 2026: guía definitiva para principiantes"
+description: "Aprende Python para ciencia de datos desde cero: librerías esenciales, proyectos prácticos y la hoja de ruta para conseguir trabajo."
+date: "2026-05-10"
+category: "tutoriales"
+tags: ["python", "data-science", "machine-learning", "principiantes"]
+readTime: 12
+featured: false
+slug: "python-data-science-guia-2026"
+image: "/images/posts/python-data-science.jpg"
+---
+
+Python se consolidó como el lenguaje dominante en Data Science y Machine Learning. Si querés entrar en este campo en 2026, esta guía te da todo lo que necesitás saber para empezar.
+
+## Por qué Python para Data Science
+
+Antes de entrar en el contenido técnico, vale la pena entender por qué Python y no R, Julia o cualquier otro lenguaje.
+
+La respuesta es pragmática: el ecosistema de Python para Data Science es el más maduro y con más recursos. Las librerías como pandas, NumPy y scikit-learn tienen años de desarrollo, documentación excelente y comunidades enormes. Además, la mayoría de los equipos de Data Science del mundo usan Python, lo que facilita conseguir trabajo.
+
+## El stack esencial
+
+### NumPy
+
+NumPy es la base de todo el ecosistema científico de Python. Introduce los arrays n-dimensionales (ndarray) que son mucho más eficientes que las listas nativas de Python para operaciones matemáticas.
+
+```python
+import numpy as np
+
+# Crear un array
+datos = np.array([1, 2, 3, 4, 5])
+
+# Operaciones vectorizadas (sin loops)
+print(datos * 2)  # [2, 4, 6, 8, 10]
+print(datos.mean())  # 3.0
+```
+
+### pandas
+
+pandas es la librería de Data Science más usada. Introduce los DataFrames: tablas de datos que se pueden manipular con código.
+
+```python
+import pandas as pd
+
+# Cargar datos desde CSV
+df = pd.read_csv('datos.csv')
+
+# Ver las primeras filas
+print(df.head())
+
+# Filtrar datos
+adultos = df[df['edad'] > 18]
+
+# Agrupar y calcular
+promedio_por_ciudad = df.groupby('ciudad')['salario'].mean()
+```
+
+### Matplotlib y Seaborn
+
+Para visualización de datos, estas dos librerías son el estándar.
+
+Matplotlib da control total sobre los gráficos pero requiere más código. Seaborn está construido sobre Matplotlib y genera gráficos estadísticos de calidad con pocas líneas.
+
+### scikit-learn
+
+scikit-learn es el punto de entrada al Machine Learning. Tiene implementaciones de los algoritmos más importantes: regresión, clasificación, clustering, reducción de dimensionalidad.
+
+```python
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+
+# Dividir datos en entrenamiento y test
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+# Entrenar modelo
+modelo = LinearRegression()
+modelo.fit(X_train, y_train)
+
+# Evaluar
+score = modelo.score(X_test, y_test)
+```
+
+## Hoja de ruta para 2026
+
+### Mes 1-2: Fundamentos de Python
+
+Si no sabés Python, empezá con los fundamentos del lenguaje antes de saltar a Data Science. Los recursos gratuitos de CS50P (Harvard) y Python.org son excelentes.
+
+### Mes 3-4: NumPy y pandas
+
+El 80% del trabajo real de Data Science es manipulación y limpieza de datos. Invertí tiempo serio en dominar pandas. El libro "Python for Data Analysis" de Wes McKinney (el creador de pandas) es la referencia.
+
+### Mes 5-6: Visualización y estadística
+
+Aprendé los conceptos estadísticos básicos: distribuciones, correlación, tests de hipótesis. Sin estadística, no podés interpretar los resultados de tus modelos.
+
+### Mes 7-8: Machine Learning con scikit-learn
+
+Recién en este punto tiene sentido aprender ML. Si saltás directo a Machine Learning sin los fundamentos anteriores, vas a perderte.
+
+### Mes 9-12: Proyecto real y portafolio
+
+El portafolio es lo que consigue trabajo, no los certificados. Elegí un dataset de Kaggle sobre un tema que te interese y construí un análisis completo: exploración, limpieza, visualización, modelos, conclusiones.
+
+## Recursos gratuitos
+
+- **Kaggle Learn** — Cursos gratuitos de pandas, SQL, ML y visualización con ejercicios interactivos
+- **Google Colab** — Jupyter Notebooks en la nube, gratis, con GPU disponible
+- **Kaggle Datasets** — Miles de datasets para practicar
+- **Towards Data Science** — Blog con artículos técnicos accesibles
+
+## Conclusión
+
+Data Science es una carrera con alta demanda y buenos salarios, pero requiere una base sólida en Python y estadística antes de poder trabajar con Machine Learning. El camino es largo pero con los recursos correctos y proyectos reales en el portafolio, es perfectamente alcanzable en 12 meses.

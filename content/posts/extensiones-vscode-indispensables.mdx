@@ -1,0 +1,124 @@
+---
+title: "20 extensiones de VS Code que todo developer necesita en 2026"
+description: "Las extensiones más útiles para VS Code en 2026: productividad, debugging, Git, formateo de código y más."
+date: "2026-05-15"
+category: "herramientas"
+tags: ["vscode", "extensiones", "productividad", "developer"]
+readTime: 8
+featured: false
+slug: "extensiones-vscode-indispensables"
+image: "/images/posts/extensiones-vscode.jpg"
+---
+
+VS Code es el editor de código más popular del mundo y gran parte de esa popularidad se debe a su ecosistema de extensiones. Acá van las 20 que uso todos los días y que transformaron mi forma de trabajar.
+
+## Productividad general
+
+### 1. GitHub Copilot
+
+Ya no es opcional para developers profesionales. Copilot sugiere código línea a línea y función a función mientras escribís. El plan gratuito tiene límites, pero vale la pena el plan de $10/mes para uso intensivo.
+
+### 2. Prettier
+
+El formateador de código más usado del ecosistema JavaScript. Olvidate de discutir sobre tabs vs espacios: Prettier formatea automáticamente al guardar el archivo. Configuralo una vez y nunca más vas a preocuparte por el estilo.
+
+### 3. ESLint
+
+El linter estándar para JavaScript y TypeScript. Te avisa de errores potenciales y malas prácticas antes de que se conviertan en bugs. Combinalo con Prettier para tener el setup perfecto.
+
+### 4. GitLens
+
+GitLens transforma la integración de Git en VS Code. Con un hover sobre cualquier línea, ves quién la escribió, cuándo y en qué commit. Indispensable para trabajar en equipos.
+
+## TypeScript y JavaScript
+
+### 5. TypeScript Hero
+
+Organiza automáticamente los imports de TypeScript: elimina los que no se usan y ordena el resto. Algo pequeño pero que ahorra tiempo constantemente.
+
+### 6. Total TypeScript
+
+Extensión del mismo creador de los cursos Total TypeScript. Muestra los tipos inferidos inline, lo que acelera enormemente el aprendizaje del sistema de tipos.
+
+### 7. Import Cost
+
+Muestra el tamaño de cada import directamente en el editor. Antes de agregar una dependencia, sabés exactamente cuánto pesa en tu bundle.
+
+## CSS y estilos
+
+### 8. Tailwind CSS IntelliSense
+
+Si usás Tailwind (y en 2026 deberías), esta extensión es imprescindible. Autocompletado de clases, documentación inline y validación de errores.
+
+### 9. CSS Peek
+
+Permite hacer click en un class name de HTML y navegar directamente a la definición en el archivo CSS. Parece simple pero ahorra mucho tiempo.
+
+### 10. Color Highlight
+
+Muestra una preview del color directamente en el código cuando escribís un valor hexadecimal o RGB. Pequeño detalle que hace el código mucho más legible.
+
+## Debugging y testing
+
+### 11. Error Lens
+
+Muestra los errores y warnings de TypeScript/ESLint directamente en la línea donde ocurren, en lugar de solo en el panel de Problems. El contexto visual acelera mucho el debugging.
+
+### 12. Jest Runner
+
+Si usás Jest para testing, esta extensión agrega botones para correr tests individuales o suites directamente desde el editor. Sin abrir la terminal.
+
+## Git y control de versiones
+
+### 13. Git Graph
+
+Muestra el historial de branches y commits como un gráfico visual. Ideal para entender el estado del repositorio en proyectos con varios developers.
+
+### 14. Conventional Commits
+
+Interfaz para escribir commit messages siguiendo el estándar de Conventional Commits (feat:, fix:, chore:, etc.). Consistencia en todo el equipo sin esfuerzo.
+
+## Utilidades
+
+### 15. REST Client
+
+Hace requests HTTP directamente desde un archivo `.http` en VS Code. Una alternativa más ágil a Postman para APIs simples.
+
+### 16. Thunder Client
+
+Para APIs más complejas, Thunder Client es Postman dentro de VS Code. Interface gráfica, colecciones, variables de entorno, todo sin salir del editor.
+
+### 17. DotENV
+
+Syntax highlighting para archivos `.env`. También te avisa si hay variables definidas pero no usadas en el código.
+
+### 18. Project Manager
+
+Si trabajás con múltiples proyectos, esta extensión te permite cambiar entre ellos con un shortcut. No más buscar carpetas en el explorador de archivos.
+
+### 19. Bookmarks
+
+Agregá marcadores en líneas específicas de código para volver rápido. Útil cuando revisás código legado o trabajás en múltiples partes de un archivo largo.
+
+### 20. Todo Tree
+
+Escanea todos los archivos del proyecto y lista los comentarios `TODO:`, `FIXME:`, `HACK:` en un panel lateral. Para no perder track de las cosas pendientes.
+
+## Setup recomendado
+
+Para el máximo rendimiento, configurá estas extensiones en tu `settings.json`:
+
+```json
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "tailwindCSS.experimental.classRegex": [
+    ["clsx\\(([^)]*)\\)", "'([^']*)'" ]
+  ]
+}
+```
+
+Con este setup, cada vez que guardás un archivo se formatea automáticamente y se corrigen los errores de ESLint que tengan fix automático.

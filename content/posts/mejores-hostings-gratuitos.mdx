@@ -1,0 +1,91 @@
+---
+title: "Los mejores hostings gratuitos para deployar tu app en 2026"
+description: "Comparativa de las mejores plataformas gratuitas para deployar aplicaciones web: Vercel, Railway, Render, Fly.io y más."
+date: "2026-05-20"
+category: "herramientas"
+tags: ["hosting", "deploy", "vercel", "railway", "gratis", "devops"]
+readTime: 7
+featured: false
+slug: "mejores-hostings-gratuitos"
+image: "/images/posts/hostings-gratuitos.jpg"
+---
+
+Deployar una aplicación web solía ser un proceso complejo y costoso. En 2026, hay plataformas gratuitas que hacen el trabajo pesado por vos y te permiten tener un proyecto en producción en minutos.
+
+## Qué buscar en un hosting gratuito
+
+Antes de ver las opciones, definamos qué importa:
+
+- **Sin cold starts agresivos** — Si el servidor "duerme" después de 30 minutos de inactividad, la primera visita va a tardar 10-20 segundos. Para un proyecto serio, esto es inaceptable.
+- **HTTPS automático** — En 2026 no es opcional. Todos los hostings de esta lista lo incluyen.
+- **Dominio personalizado** — Poder conectar tu propio dominio sin costo adicional.
+- **Límites claros** — Saber exactamente qué pasa cuando superás el plan gratuito.
+
+## Vercel
+
+**El mejor para:** Proyectos Next.js, sitios estáticos, Astro, SvelteKit.
+
+El plan Hobby de Vercel es el más generoso del mercado para proyectos frontend. Incluye:
+- Deploys ilimitados desde GitHub
+- HTTPS y dominio personalizado gratis
+- CDN global en 40+ regiones
+- Funciones serverless (100 GB-hours/mes)
+
+**Limitación principal:** El plan gratuito está limitado a uso personal. Proyectos comerciales requieren el plan Pro ($20/mes).
+
+## Railway
+
+**El mejor para:** Backends con base de datos, proyectos con Docker, APIs Node.js o Python.
+
+Railway cambió el mercado cuando apareció. Su plan gratuito da $5 de crédito mensual, suficiente para correr un servidor pequeño las 24 horas del día.
+
+Lo que lo diferencia: podés deployar cualquier cosa con Docker, incluyendo bases de datos como PostgreSQL o Redis. Sin configuraciones complicadas.
+
+## Render
+
+**El mejor para:** Proyectos fullstack, APIs REST, workers en background.
+
+Render ofrece un plan gratuito con:
+- Web services (con cold start de ~30 segundos después de inactividad)
+- PostgreSQL gratuito por 90 días
+- Cron jobs gratuitos
+
+**El problema:** Los cold starts en el plan gratuito son notorios. Para proyectos con tráfico regular, esto es un problema. Para APIs de uso personal o prototipos, está bien.
+
+## Fly.io
+
+**El mejor para:** Aplicaciones que necesitan baja latencia global, contenedores Docker.
+
+Fly.io permite deployar contenedores Docker cerca de tus usuarios en múltiples regiones. Su plan gratuito incluye:
+- 3 máquinas compartidas (256MB RAM cada una)
+- 160GB de transferencia mensual
+- PostgreSQL con 3GB de almacenamiento
+
+La configuración inicial es más técnica que Vercel o Railway, pero la flexibilidad es mayor.
+
+## GitHub Pages
+
+**El mejor para:** Sitios estáticos, documentación, portfolios.
+
+Si tu proyecto genera HTML estático (Jekyll, Hugo, Astro en modo estático), GitHub Pages es la opción más simple. Cero configuración, deploy automático desde tu repositorio.
+
+**Limitación:** Solo sirve archivos estáticos. No podés correr código del lado del servidor.
+
+## Comparativa rápida
+
+| Plataforma | Tipo | Cold Start | Base de datos | Límite |
+|------------|------|------------|---------------|--------|
+| Vercel | Estático + Serverless | No | No (nativa) | 100GB bandwidth |
+| Railway | Contenedores | No | Sí | $5 crédito/mes |
+| Render | Contenedores | Sí (free) | Sí (90 días) | 750h/mes |
+| Fly.io | Contenedores | No | Sí | 3 máquinas |
+| GitHub Pages | Estático | No | No | 1GB storage |
+
+## Recomendación final
+
+Para el 80% de los proyectos de developers independientes, **Vercel + Railway** es la combinación perfecta:
+
+- **Vercel** para el frontend (Next.js, sitios estáticos)
+- **Railway** para el backend (APIs, base de datos)
+
+Ambos tienen planes gratuitos generosos y la experiencia de desarrollo es excelente. Si el proyecto crece y necesitás más recursos, escalar es simple y los precios son razonables.

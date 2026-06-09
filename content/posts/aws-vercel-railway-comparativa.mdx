@@ -1,0 +1,115 @@
+---
+title: "AWS vs Vercel vs Railway: dónde deployar tu app en 2026"
+description: "Comparativa completa de las principales plataformas de deployment en 2026: cuándo usar cada una, precios reales y casos de uso."
+date: "2026-04-28"
+category: "software"
+tags: ["aws", "vercel", "railway", "deploy", "cloud", "devops"]
+readTime: 10
+featured: false
+slug: "aws-vercel-railway-comparativa"
+image: "/images/posts/aws-vercel-railway.jpg"
+---
+
+Elegir dónde deployar tu aplicación en 2026 es una decisión más importante que nunca. Las opciones van desde plataformas ultra-simples como Vercel hasta la complejidad de AWS. Esta guía te ayuda a elegir la correcta para tu caso.
+
+## El espectro de complejidad
+
+Antes de comparar, conviene entender que estas plataformas no compiten directamente: están en diferentes puntos del espectro entre simplicidad y control.
+
+```
+Simplicidad ←————————————————————→ Control
+Vercel    Railway    Render    Fly.io    AWS
+```
+
+Más simplicidad = menos configuración, pero también menos flexibilidad.
+Más control = podés hacer cualquier cosa, pero tenés que configurar todo.
+
+## Vercel
+
+### Para qué es ideal
+
+Vercel fue construido específicamente para el ecosistema Next.js (son los creadores). Si tu proyecto usa Next.js, Vercel es la opción obvia y probablemente la mejor.
+
+También es excelente para cualquier sitio estático o con funciones serverless: Astro, SvelteKit, Nuxt, React sin framework.
+
+### Precios reales en 2026
+
+- **Hobby (gratis):** Para proyectos personales. 100GB de bandwidth, funciones serverless incluidas.
+- **Pro ($20/mes):** Para proyectos comerciales. 1TB de bandwidth, más funciones, dominio personalizado en producción.
+- **Enterprise (contactar):** Para empresas grandes.
+
+### Lo mejor y lo peor
+
+**Lo mejor:** La experiencia de desarrollo es imbatible. Hacés push a GitHub y en 30 segundos tenés un preview URL. Las funciones serverless funcionan sin configuración.
+
+**Lo peor:** Vendor lock-in real si usás features específicas de Vercel. Los logs son básicos en el plan gratuito. Para backends complejos con estado, no es la herramienta correcta.
+
+## Railway
+
+### Para qué es ideal
+
+Railway es donde deployás cuando necesitás más que serverless: una API con estado, una base de datos, workers en background, o cualquier servicio que corra continuamente.
+
+La killer feature de Railway es la simplicidad con la que deployás servicios complejos. PostgreSQL, Redis, MongoDB — todo con un click y sin configurar nada.
+
+### Precios reales en 2026
+
+- **Trial (gratis):** $5 de crédito. Sin límite de tiempo, pero el crédito se agota.
+- **Developer ($5/mes):** Para proyectos pequeños. Más crédito incluido.
+- **Pro ($20/mes):** Para proyectos en producción con más recursos.
+
+### Lo mejor y lo peor
+
+**Lo mejor:** La experiencia de developer es similar a Vercel pero para backends. Base de datos con un click. Variables de entorno automáticas entre servicios del mismo proyecto.
+
+**Lo peor:** Los precios pueden escalar rápido si tenés mucho tráfico. No tan maduro como Vercel para sitios estáticos.
+
+## AWS
+
+### Para qué es ideal
+
+AWS es la opción cuando necesitás control total, escala masiva, o cuando las políticas de tu empresa lo requieren. No es la primera opción para indie developers o startups pequeñas.
+
+AWS tiene más de 200 servicios. Para aplicaciones web, los más relevantes son:
+- **EC2** — Servidores virtuales con control total
+- **ECS/Fargate** — Contenedores Docker administrados
+- **Lambda** — Funciones serverless (similar a Vercel Functions)
+- **RDS** — Bases de datos administradas
+- **S3 + CloudFront** — Hosting estático + CDN
+
+### La complejidad es real
+
+Deployar una aplicación básica en AWS puede llevar días la primera vez. IAM (gestión de permisos), VPCs, security groups, load balancers — hay mucho que configurar antes de tener algo funcionando.
+
+### Cuándo tiene sentido
+
+- Trabajás en una empresa que ya usa AWS y tiene expertise interno
+- Necesitás features específicas de AWS (ML con SageMaker, servicios de IoT, etc.)
+- Tu aplicación necesita escalar a millones de usuarios y el costo de otras plataformas se vuelve prohibitivo
+- Tenés requisitos de compliance que solo AWS puede cumplir
+
+## La combinación ganadora para startups
+
+Para una startup en 2026, la combinación más común es:
+
+**Frontend:** Vercel (Next.js o similar)
+**Backend/API:** Railway o Render
+**Base de datos:** Supabase (PostgreSQL managed) o PlanetScale (MySQL serverless)
+
+Esta combinación tiene:
+- Cero infraestructura que administrar
+- Costo inicial casi cero (todos tienen planes gratuitos generosos)
+- Escala razonablemente bien hasta decenas de miles de usuarios
+- Experiencia de desarrollo excelente
+
+Solo cuando tu app supere 100.000 usuarios activos mensuales necesitás empezar a evaluar si AWS tiene sentido por costo.
+
+## Conclusión
+
+La decisión no es técnica, es estratégica:
+
+- **¿Querés lanzar rápido?** → Vercel + Railway
+- **¿Tenés un equipo con expertise en cloud?** → AWS
+- **¿Necesitás algo entre medio?** → Fly.io o Render
+
+No existe la plataforma perfecta. Existe la correcta para tu caso específico hoy.

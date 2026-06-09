@@ -1,103 +1,83 @@
-import Image from "next/image";
+import { getAllPosts, getFeaturedPost, getPaginatedPosts } from '@/lib/posts'
+import PostGrid from '@/components/blog/PostGrid'
+import PostCard from '@/components/blog/PostCard'
+import AdLeaderboard from '@/components/ads/AdLeaderboard'
+import AdSidebar from '@/components/ads/AdSidebar'
+import Link from 'next/link'
+import type { Metadata } from 'next'
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: process.env.NEXT_PUBLIC_SITE_NAME,
+  description: 'El mejor blog de tecnología, IA y software en español. Reviews, tutoriales y herramientas para developers.',
+}
+
+export default function HomePage() {
+  const featured = getFeaturedPost()
+  const { posts: recent } = getPaginatedPosts(1, 6)
+  const morePosts = getAllPosts().slice(6, 12)
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {featured && (
+        <section style={{ background: 'linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent-2) 100%)', borderRadius: 12, padding: '2.5rem 2rem', color: '#fff', marginTop: '2rem', marginBottom: '1.5rem' }}>
+          <p style={{ margin: '0 0 0.5rem', fontSize: '0.65rem', fontWeight: 800, letterSpacing: '0.15em', opacity: 0.8 }}>ARTÍCULO DESTACADO</p>
+          <h1 style={{ margin: '0 0 1rem', fontSize: 'clamp(1.4rem, 3vw, 2rem)', fontWeight: 900, lineHeight: 1.15, maxWidth: 600 }}>
+            <Link href={`/blog/${featured.slug}`} style={{ color: '#fff', textDecoration: 'none' }}>
+              {featured.title}
+            </Link>
+          </h1>
+          <div style={{ display: 'flex', gap: '0.75rem', fontSize: '0.75rem', opacity: 0.85, flexWrap: 'wrap' }}>
+            <span style={{ background: 'rgba(255,255,255,0.2)', padding: '2px 10px', borderRadius: 99 }}>{featured.category}</span>
+            <span>{featured.readTime} min de lectura</span>
+            <span>·</span>
+            <time>{new Date(featured.date).toLocaleDateString('es-AR', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
+          </div>
+        </section>
+      )}
+
+      <AdLeaderboard />
+
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: '2rem', marginTop: '1.5rem' }}>
+
+        <div>
+          <h2 style={{ fontSize: '0.65rem', fontWeight: 800, letterSpacing: '0.12em', color: 'var(--color-text-muted)', marginBottom: '1rem', paddingBottom: '0.5rem', borderBottom: '2px solid var(--color-primary)', textTransform: 'uppercase' }}>
+            Lo más reciente
+          </h2>
+          <PostGrid posts={recent.slice(0, 3)} />
+
+          {morePosts.length > 0 && (
+            <div style={{ marginTop: '2rem' }}>
+              <h2 style={{ fontSize: '0.65rem', fontWeight: 800, letterSpacing: '0.12em', color: 'var(--color-text-muted)', marginBottom: '1rem', paddingBottom: '0.5rem', borderBottom: '1px solid var(--color-border)', textTransform: 'uppercase' }}>
+                Más artículos
+              </h2>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                {morePosts.map(post => <PostCard key={post.slug} post={post} variant="list" />)}
+              </div>
+            </div>
+          )}
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+        <aside>
+          <h2 style={{ fontSize: '0.65rem', fontWeight: 800, letterSpacing: '0.12em', color: 'var(--color-text-muted)', marginBottom: '1rem', paddingBottom: '0.5rem', borderBottom: '1px solid var(--color-border)', textTransform: 'uppercase' }}>
+            Categorías
+          </h2>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.5rem' }}>
+            {['ia', 'software', 'reviews', 'herramientas', 'tutoriales'].map(cat => (
+              <Link key={cat} href={`/categoria/${cat}`} style={{ background: 'var(--color-primary-bg)', color: 'var(--color-primary)', fontSize: '0.75rem', fontWeight: 700, padding: '4px 12px', borderRadius: 99, textDecoration: 'none', textTransform: 'capitalize' }}>
+                {cat}
+              </Link>
+            ))}
+          </div>
+          <AdSidebar size="300x250" />
+        </aside>
+      </div>
+
+      <style>{`
+        @media (max-width: 900px) {
+          div[style*="300px"] { grid-template-columns: 1fr !important; }
+        }
+      `}</style>
     </div>
-  );
+  )
 }

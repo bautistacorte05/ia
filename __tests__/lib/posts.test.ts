@@ -1,4 +1,4 @@
-import { getAllPosts, getPostBySlug, getPostsByCategory, getFeaturedPost, getPaginatedPosts } from '@/lib/posts'
+import { getAllPosts, getPostBySlug, getPostsByCategory, getFeaturedPost, getPaginatedPosts, extractHeadings } from '@/lib/posts'
 
 describe('getAllPosts', () => {
   it('retorna un array de posts', () => {
@@ -81,5 +81,27 @@ describe('getPaginatedPosts', () => {
     const all = getAllPosts()
     const { total } = getPaginatedPosts(1, 9)
     expect(total).toBe(all.length)
+  })
+})
+
+describe('extractHeadings', () => {
+  it('extrae headings H2 y H3 del contenido MDX', () => {
+    const content = `## Primera sección\n\nContenido aquí.\n\n### Subsección\n\nMás contenido.\n\n## Segunda sección\n\nFin.`
+    const headings = extractHeadings(content)
+    expect(headings).toHaveLength(3)
+    expect(headings[0]).toMatchObject({ text: 'Primera sección', level: 2 })
+    expect(headings[1]).toMatchObject({ text: 'Subsección', level: 3 })
+    expect(headings[2]).toMatchObject({ text: 'Segunda sección', level: 2 })
+  })
+
+  it('genera IDs a partir del texto del heading', () => {
+    const content = `## Hola Mundo\n\nContenido.`
+    const headings = extractHeadings(content)
+    expect(headings[0].id).toBe('hola-mundo')
+  })
+
+  it('retorna array vacío si no hay headings', () => {
+    const headings = extractHeadings('Solo párrafos, sin headings.')
+    expect(headings).toHaveLength(0)
   })
 })
